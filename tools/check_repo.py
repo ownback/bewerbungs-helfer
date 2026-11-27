@@ -408,7 +408,7 @@ FILE_NAME = re.compile(r'[A-Za-z0-9_][A-Za-z0-9_.-]*\.(py|css|svg|js|html|json|m
 LOCAL_NAMES = {'portal_page.md', 'DROPPED.txt', 'privacy-needles.txt', 'tencil.js', 'mail.json', 'sent.json'}
 FIELD = re.compile(r'(?:(profile|job):)?([a-z_][a-z_0-9]*(?:\[[^\]]*\])?(?:\.[a-z_][a-z_0-9]*(?:\[[^\]]*\])?)*)')
 ICON_ID = re.compile(r'(?:i|dv|si)-[a-z0-9]+(?:-[a-z0-9]+)*')
-TOOL_CALL = re.compile(r'\b(build_mappe|check_repo|pin_queue|send_mail|research|fresh_clone_test|serve_template|devicon_symbols)\.py'
+TOOL_CALL = re.compile(r'\b(build_mappe|check_repo|pin_queue|send_mail|research|fresh_clone_test|serve_template|devicon_symbols|commute)\.py'
                        r'"?([^`\n#]*)')
 FLAG = re.compile(r'(?<![\w-])--[a-z][a-z-]*')
 EXTERNAL_FLAGS = {'--help', '--model', '--user', '--now'}  # Schalter anderer Programme, die die Doku nennt
@@ -546,7 +546,7 @@ def tool_tables() -> tuple[dict[str, dict[str, set[str]]], dict[str, set[str]]]:
                 'send_mail': table(send_mail.build_parser()), 'research': table(research.build_parser()),
                 'check_repo': {name: {'--quiet'} for name in (*CHECKS, 'all', 'hook', 'rules')}}
     flags = {tool: set(re.findall(r"'(--[a-z][a-z-]*)'", (ROOT / 'tools' / f'{tool}.py').read_text(encoding='utf-8')))
-             for tool in ('fresh_clone_test', 'serve_template', 'devicon_symbols')}
+             for tool in ('fresh_clone_test', 'serve_template', 'devicon_symbols', 'commute')}
     return commands, flags
 
 

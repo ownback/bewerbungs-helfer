@@ -34,6 +34,22 @@ Name, `first_name` und `last_name` (sie steuern die Namensgröße auf dem Deckbl
 
 `type` (`apprenticeships`, `jobs`, `internships`), `apprenticeship` (Zielberuf), Alternativen, Beginn (`JJJJ-MM-TT`), Orte, Umkreis, Umzug und Pendeln, `relocation_timing` (Zeitpunkt eines geplanten Umzugs, z. B. „Sommer 2027“), `offer_internship` (`true`: Das Anschreiben bietet am Schluss ein Praktikum vorab an; fehlt das Feld oder ist es `false`, steht der Satz nicht). Der Umkreis ist die Vorgabe für die BA-Suche.
 
+`commute` (optional): Grenze für den Arbeitsweg mit Bus und Bahn, geprüft nach Regel `jobs.commute` in `references/job-search.md`.
+
+```json
+"commute": {
+  "mode": "bahn",
+  "max_minutes": 60,
+  "home_candidates": ["Ulm Hauptbahnhof", "Ehingen (Donau) Bahnhof"],
+  "extra_destinations": [{ "place": "Musterstadt Bahnhof", "max_minutes": 60, "why": "Familie besuchen" }],
+  "shared_home_with": "vorname.nachname",
+  "confirm_before_apply": true,
+  "note": "Wohnung an der Bahnlinie nahe Musterdorf (Nutzer, Datum)"
+}
+```
+
+`home_candidates` sind die möglichen künftigen Wohnorte (Haltestellen). `extra_destinations` sind Orte, die vom Wohnort aus ebenfalls in der Grenze liegen müssen. `shared_home_with` nennt ein zweites Profil, mit dem der Wohnort geteilt wird; dann zählt nur ein Wohnort, der für beide Profile alle Grenzen einhält. `confirm_before_apply: true` heißt: Vor jeder Bewerbung bestätigt der Nutzer die Verbindung mit einem Screenshot der DB-Auskunft (Regel `jobs.commute`). `note` hält die Begründung des Nutzers mit Datum fest.
+
 ## Zeiträume
 
 ```json

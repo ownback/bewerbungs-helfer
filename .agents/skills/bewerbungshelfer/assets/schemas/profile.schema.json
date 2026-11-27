@@ -285,6 +285,70 @@
         "offer_internship": {
           "type": "boolean",
           "description": "true: Der Schluss des Anschreibens bietet ein Praktikum vorab an (references/writing.md, Regel letter.structure). Antwort des Nutzers im Interview; fehlt das Feld, steht der Satz nicht."
+        },
+        "commute": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "max_minutes",
+            "home_candidates"
+          ],
+          "description": "Grenze für den Arbeitsweg mit Bus und Bahn ab einem der möglichen Wohnorte (references/job-search.md, Regel jobs.commute; geprüft mit tools/commute.py).",
+          "properties": {
+            "mode": {
+              "enum": [
+                "bahn"
+              ]
+            },
+            "max_minutes": {
+              "type": "number",
+              "minimum": 1
+            },
+            "home_candidates": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "description": "Mögliche künftige Wohnorte als Haltestellennamen der Fahrplanauskunft."
+            },
+            "confirm_before_apply": {
+              "type": "boolean",
+              "description": "true: vor jeder Bewerbung bestätigt der Nutzer die Verbindung (Screenshot der DB-Auskunft), abgelegt in job_information/verbindung.md (Regel jobs.commute)."
+            },
+            "note": {
+              "type": "string",
+              "description": "Begründung des Nutzers für Wohnorte und Grenze, mit Datum."
+            },
+            "extra_destinations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "place",
+                  "max_minutes"
+                ],
+                "properties": {
+                  "place": {
+                    "type": "string"
+                  },
+                  "max_minutes": {
+                    "type": "number",
+                    "minimum": 1
+                  },
+                  "why": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "shared_home_with": {
+              "type": "string",
+              "description": "Zweites Profil (vorname.nachname), mit dem der Wohnort geteilt wird."
+            }
+          }
         }
       }
     },

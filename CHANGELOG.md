@@ -2,6 +2,14 @@
 
 Hier steht, was sich wann geändert hat. Die Referenzen unter `.agents/skills/bewerbungshelfer/references/` beschreiben nur den heutigen Stand.
 
+## 2026-11-27: Arbeitsweg mit der Bahn, gemeinsamer Wohnort, Nachfragen
+
+- Neues Profilfeld `goal.commute` (Grenze in Minuten mit Bus und Bahn, mögliche Wohnorte, Zusatzorte wie „Familie besuchen“, gemeinsamer Wohnort mit einem zweiten Profil). Vorher gab es nur `radius_km` (Luftlinie der BA-Suche); eine Stelle 20 km entfernt konnte zwei Stunden Bahnfahrt bedeuten.
+- Neue Regel `jobs.commute` in `references/job-search.md` und Werkzeug `tools/commute.py`: misst mit der Fahrplanauskunft EFA-BW von jedem möglichen Wohnort zu jeder offenen Stelle und zeigt, welcher Wohnort für beide Profile passt.
+- `goal.commute.confirm_before_apply` und `note`: Bewerbung erst, wenn der Nutzer die Verbindung mit einem Screenshot der DB-Auskunft bestätigt hat (`job_information/verbindung.md`); die Fahrplanauskunft kennt Busse außerhalb Baden-Württembergs schlecht und misst ohne Straße nur bis zur Stadtmitte. Fehlende Straßen kommen mit Quelle in `job.json`.
+- Neue Regel `send.followup` in `references/applications.md`: Rang der offenen Bewerbungen nach kürzestem bestätigtem Arbeitsweg; nach zehn Tagen ohne Antwort Vorschlag für Anruf oder Nachfrage-Mail im selben Verlauf.
+- `send_mail.py replies` überspringt Portal-Bewerbungen, für die nur ein Rückzug per E-Mail protokolliert ist (vorher Absturz).
+
 ## 2026-11-18: Rückzug, Antworten im Verlauf, Ordner pro Suchort
 
 - `send_mail.py withdraw`: Rückzug per E-Mail mit festem Text (`assets/templates/rueckzug.md`, Regel `send.withdraw`), Status danach `withdrawn`.
