@@ -43,12 +43,13 @@ Name, `first_name` und `last_name` (sie steuern die Namensgröße auf dem Deckbl
   "home_candidates": ["Ulm Hauptbahnhof", "Ehingen (Donau) Bahnhof"],
   "extra_destinations": [{ "place": "Musterstadt Bahnhof", "max_minutes": 60, "why": "Familie besuchen" }],
   "shared_home_with": "vorname.nachname",
+  "max_transfers": 1,
   "confirm_before_apply": true,
   "note": "Wohnung an der Bahnlinie nahe Musterdorf (Nutzer, Datum)"
 }
 ```
 
-`home_candidates` sind die möglichen künftigen Wohnorte (Haltestellen). `extra_destinations` sind Orte, die vom Wohnort aus ebenfalls in der Grenze liegen müssen. `shared_home_with` nennt ein zweites Profil, mit dem der Wohnort geteilt wird; dann zählt nur ein Wohnort, der für beide Profile alle Grenzen einhält. `confirm_before_apply: true` heißt: Vor jeder Bewerbung bestätigt der Nutzer die Verbindung mit einem Screenshot der DB-Auskunft (Regel `jobs.commute`). `note` hält die Begründung des Nutzers mit Datum fest.
+`home_candidates` sind die möglichen künftigen Wohnorte (Haltestellen). `extra_destinations` sind Orte, die vom Wohnort aus ebenfalls in der Grenze liegen müssen. `shared_home_with` nennt ein zweites Profil, mit dem der Wohnort geteilt wird; dann zählt nur ein Wohnort, der für beide Profile alle Grenzen einhält. `max_transfers` erlaubt bestätigte Verbindungen über der Grenze, wenn sie höchstens so viele Umstiege haben. `confirm_before_apply: true` heißt: Vor jeder Bewerbung bestätigt der Nutzer die Verbindung mit einem Screenshot der DB-Auskunft (Regel `jobs.commute`). `note` hält die Begründung des Nutzers mit Datum fest.
 
 ## Zeiträume
 

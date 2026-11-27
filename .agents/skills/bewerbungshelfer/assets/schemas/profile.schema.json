@@ -313,6 +313,11 @@
               "minItems": 1,
               "description": "Mögliche künftige Wohnorte als Haltestellennamen der Fahrplanauskunft."
             },
+            "max_transfers": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Verbindungen mit höchstens so vielen Umstiegen sind dem Nutzer auch über max_minutes recht; entscheidend ist dann die vom Nutzer bestätigte DB-Verbindung (Regel jobs.commute)."
+            },
             "confirm_before_apply": {
               "type": "boolean",
               "description": "true: vor jeder Bewerbung bestätigt der Nutzer die Verbindung (Screenshot der DB-Auskunft), abgelegt in job_information/verbindung.md (Regel jobs.commute)."
