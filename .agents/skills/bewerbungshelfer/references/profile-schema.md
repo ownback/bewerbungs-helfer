@@ -40,7 +40,7 @@ Name, `first_name` und `last_name` (sie steuern die Namensgröße auf dem Deckbl
 "commute": {
   "mode": "bahn",
   "max_minutes": 60,
-  "home_candidates": ["Ulm Hauptbahnhof", "Ehingen (Donau) Bahnhof"],
+  "home_candidates": ["Musterstadt Hauptbahnhof", "Musterdorf Bahnhof"],
   "extra_destinations": [{ "place": "Musterstadt Bahnhof", "max_minutes": 60, "why": "Familie besuchen" }],
   "shared_home_with": "vorname.nachname",
   "max_transfers": 1,
